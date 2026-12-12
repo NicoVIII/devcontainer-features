@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning].
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-12
+
 ### Added
 
 - Verify the downloaded archive against the release's `SHA256SUMS`
@@ -24,4 +26,6 @@ Initial release - supports version property including "latest"
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
 
 <!-- Versions -->
+[Unreleased]: https://github.com/NicoVIII/devcontainer-features/compare/just-v0.1.1...HEAD
+[0.1.1]: https://github.com/NicoVIII/devcontainer-features/compare/just-v0.1.0...just-v0.1.1
 [0.1.0]: https://github.com/NicoVIII/devcontainer-features/releases/tag/just-v0.1.0
