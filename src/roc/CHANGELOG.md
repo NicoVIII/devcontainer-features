@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning].
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-12
+
 ### Fixed
 
 - `latest` now fails with a clear error when the GitHub API lookup fails (e.g. rate limiting) instead of trying to download a version named "null"
@@ -21,4 +23,6 @@ Initial release - installs the Roc nightly compiler, supports the version proper
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
 
 <!-- Versions -->
+[Unreleased]: https://github.com/NicoVIII/devcontainer-features/compare/roc-v0.1.1...HEAD
+[0.1.1]: https://github.com/NicoVIII/devcontainer-features/compare/roc-v0.1.0...roc-v0.1.1
 [0.1.0]: https://github.com/NicoVIII/devcontainer-features/releases/tag/roc-v0.1.0
