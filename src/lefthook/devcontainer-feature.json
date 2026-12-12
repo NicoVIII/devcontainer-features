@@ -1,7 +1,7 @@
 {
     "name": "Lefthook (via GitHub Releases)",
     "id": "lefthook",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Fast and powerful Git hooks manager for any type of projects.",
     "documentationURL": "https://github.com/NicoVIII/devcontainer-features/tree/main/src/lefthook",
     "options": {

@@ -7,9 +7,7 @@ and this project adheres to [Semantic Versioning].
 
 ## [Unreleased]
 
-### Changed
-
-- Update amber to 0.6.0-alpha
+## [0.1.1] - 2026-12-12
 
 ### Fixed
 
@@ -25,4 +23,6 @@ Initial release - supports version property including "latest"
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
 
 <!-- Versions -->
+[Unreleased]: https://github.com/NicoVIII/devcontainer-features/compare/lefthook-v0.1.1...HEAD
+[0.1.1]: https://github.com/NicoVIII/devcontainer-features/compare/lefthook-v0.1.0...lefthook-v0.1.1
 [0.1.0]: https://github.com/NicoVIII/devcontainer-features/releases/tag/lefthook-v0.1.0
