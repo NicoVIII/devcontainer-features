@@ -10,12 +10,16 @@ on:
       - "lib/**"
       - "src/**"
       - "test/**"
+      - "scripts/**"
+      - "README.md"
   pull_request:
     paths:
       - ".github/workflows/**"
       - "lib/**"
       - "src/**"
       - "test/**"
+      - "scripts/**"
+      - "README.md"
 permissions:
   contents: read
 jobs:
@@ -50,6 +54,9 @@ jobs:
       - name: Generate documentation
         run: |
           (cd ./src && devcontainer features generate-docs -n "NicoVIII/devcontainer-features")
+
+      - name: Generate feature table in README
+        run: ./scripts/generate-readme-table.sh
 
       - name: Check for repository changes
         run: |

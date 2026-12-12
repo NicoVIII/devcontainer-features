@@ -41,7 +41,7 @@
         {
             "label": "Generate docs",
             "type": "shell",
-            "command": "(cd ./src && devcontainer features generate-docs -n \"NicoVIII/devcontainer-features\")",
+            "command": "(cd ./src && devcontainer features generate-docs -n \"NicoVIII/devcontainer-features\") && ./scripts/generate-readme-table.sh",
             "problemMatcher": []
         }
     ],
