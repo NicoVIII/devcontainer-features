@@ -1,7 +1,7 @@
 {
     "name": "Amber (via GitHub Releases)",
     "id": "amber",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "A language compiled to Bash. A modern, type-safe programming language that catches bugs and errors at compile time.",
     "documentationURL": "https://github.com/NicoVIII/devcontainer-features/tree/main/src/amber",
     "options": {

@@ -7,9 +7,10 @@ and this project adheres to [Semantic Versioning].
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-12
+
 ### Changed
 
-- Update amber to 0.6.0-alpha
 - Propose `0.6.0-alpha` instead of the outdated `0.5.1-alpha` for the `version` option
 
 ### Fixed
@@ -31,6 +32,7 @@ Initial release - supports version property including "latest"
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
 
 <!-- Versions -->
-[Unreleased]: https://github.com/NicoVIII/devcontainer-features/compare/amber-v0.1.1...HEAD
+[Unreleased]: https://github.com/NicoVIII/devcontainer-features/compare/amber-v0.1.2...HEAD
+[0.1.2]: https://github.com/NicoVIII/devcontainer-features/compare/amber-v0.1.1...amber-v0.1.2
 [0.1.1]: https://github.com/NicoVIII/devcontainer-features/compare/amber-v0.1.0...amber-v0.1.1
 [0.1.0]: https://github.com/NicoVIII/devcontainer-features/releases/tag/amber-v0.1.0
