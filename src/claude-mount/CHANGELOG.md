@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning].
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-12
+
 ### Fixed
 
 - Fail the install when `~/.claude` already exists as a real directory or file instead of silently creating the link inside it
@@ -21,4 +23,6 @@ remote user's home.
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
 
 <!-- Versions -->
+[Unreleased]: https://github.com/NicoVIII/devcontainer-features/compare/claude-mount-v0.1.1...HEAD
+[0.1.1]: https://github.com/NicoVIII/devcontainer-features/compare/claude-mount-v0.1.0...claude-mount-v0.1.1
 [0.1.0]: https://github.com/NicoVIII/devcontainer-features/releases/tag/claude-mount-v0.1.0
