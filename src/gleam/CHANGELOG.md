@@ -7,9 +7,7 @@ and this project adheres to [Semantic Versioning].
 
 ## [Unreleased]
 
-### Changed
-
-- Update amber to 0.6.0-alpha
+## [0.2.1] - 2026-12-12
 
 ### Fixed
 
@@ -30,5 +28,7 @@ Initial release - supports version property including "latest"
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
 
 <!-- Versions -->
+[Unreleased]: https://github.com/NicoVIII/devcontainer-features/compare/gleam-v0.2.1...HEAD
+[0.2.1]: https://github.com/NicoVIII/devcontainer-features/compare/gleam-v0.2.0...gleam-v0.2.1
 [0.2.0]: https://github.com/NicoVIII/devcontainer-features/compare/gleam-v0.1.0...gleam-v0.2.0
 [0.1.0]: https://github.com/NicoVIII/devcontainer-features/releases/tag/gleam-v0.1.0
