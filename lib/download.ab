@@ -1,8 +1,8 @@
 import { echo_error } from "std/env"
 import { starts_with, slice } from "std/text"
+import { ensure_packages } from "./system.ab"
 
-/// Fetches the latest release version from a GitHub repository API
-pub fun fetch_latest_version(repo_owner: Text, repo_name: Text): Text? {
+fun fetch_latest_version(repo_owner: Text, repo_name: Text): Text? {
     const url = "https://api.github.com/repos/{repo_owner}/{repo_name}/releases/latest"
     // Rate-limited and error responses are valid JSON without a tag_name: without -f, -e and
     // pipefail they would resolve to the version "null" and fail later in the download.
@@ -12,12 +12,25 @@ pub fun fetch_latest_version(repo_owner: Text, repo_name: Text): Text? {
     }
 }
 
-/// Normalizes version by removing leading "v" prefix if present
-pub fun normalize_version(version: Text): Text {
+fun normalize_version(version: Text): Text {
     if starts_with(version, "v") {
         return slice(version, 1)
     }
     return version
+}
+
+/// Ensures the packages a release install needs, plus `extra_packages`, and returns the version
+/// to install without a leading "v". `requested` "latest" resolves to the newest GitHub release
+/// of `repo_owner`/`repo_name`.
+pub fun resolve_version(requested: Text, repo_owner: Text, repo_name: Text, extra_packages: [Text]): Text? {
+    const packages = ["ca-certificates", "wget"] + extra_packages
+    if requested != "latest" {
+        ensure_packages(packages)?
+        return normalize_version(requested)
+    }
+    ensure_packages(packages + ["jq", "curl"])?
+    const latest = fetch_latest_version(repo_owner, repo_name)?
+    return normalize_version(latest)
 }
 
 /// Downloads a file from URL to the specified local filename

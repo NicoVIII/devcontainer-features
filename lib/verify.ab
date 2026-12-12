@@ -1,20 +1,16 @@
 import { echo_error } from "std/env"
 import { download_file } from "./download.ab"
 
-/// Verifies a sha256sum by downloading the checksum file and comparing
-pub fun verify_sha256(url: Text): Null? {
-    echo("Checking sha256sum...")
-    $ wget -qO- "{url}.sha256" | sha256sum -c - $?
-}
-
-/// Verifies a sha256sum by downloading a checksum manifest and checking a single artifact entry
+/// Verifies the sha256sum of `artifact_name` against its entry in the checksum file at
+/// `checksum_url`, which may list other artifacts too
 pub fun verify_sha256_from_manifest(checksum_url: Text, artifact_name: Text): Null? {
     echo("Checking sha256sum...")
     const manifest_filename = ".checksum-manifest"
     const entry_filename = ".checksum-entry"
     download_file(checksum_url, manifest_filename)?
 
-    const checksum_entries = $ awk -v name="{artifact_name}" '\$2 == name' {manifest_filename} $?
+    // sha256sum marks binary-mode entries with a "*" before the name
+    const checksum_entries = $ awk -v name="{artifact_name}" '\$2 == name || \$2 == "*" name' {manifest_filename} $?
 
     const match_count = $ printf "%s" "{checksum_entries}" | grep -c . || true $?
     if match_count != "1" {
