@@ -1,7 +1,7 @@
 {
     "name": "Roc (via GitHub Releases)",
     "id": "roc",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "description": "Roc is a fast, friendly, functional language.",
     "documentationURL": "https://github.com/NicoVIII/devcontainer-features/tree/main/src/roc",
     "options": {

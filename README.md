@@ -12,6 +12,6 @@ Each feature's README explains how to use it; the version links to that version'
 | [just](src/just) | just is a handy way to save and run project-specific commands. | [0.1.1](https://github.com/NicoVIII/devcontainer-features/releases/tag/just-v0.1.1) |
 | [lefthook](src/lefthook) | Fast and powerful Git hooks manager for any type of projects. | [0.1.1](https://github.com/NicoVIII/devcontainer-features/releases/tag/lefthook-v0.1.1) |
 | [oxlint](src/oxlint) | Oxlint is a high-performance linter for JavaScript and TypeScript built on the Oxc compiler stack. | [0.1.1](https://github.com/NicoVIII/devcontainer-features/releases/tag/oxlint-v0.1.1) |
-| [roc](src/roc) | Roc is a fast, friendly, functional language. | [0.1.1](https://github.com/NicoVIII/devcontainer-features/releases/tag/roc-v0.1.1) |
+| [roc](src/roc) | Roc is a fast, friendly, functional language. | [0.2.0](https://github.com/NicoVIII/devcontainer-features/releases/tag/roc-v0.2.0) |
 | [scrut](src/scrut) | Scrut is a testing toolkit for CLI applications, with tests written in Markdown or Cram. | [0.1.0](https://github.com/NicoVIII/devcontainer-features/releases/tag/scrut-v0.1.0) |
 <!-- feature-table:end -->

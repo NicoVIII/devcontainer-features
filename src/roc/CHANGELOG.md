@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning].
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-13
+
 ### Added
 
 - Stable Roc releases can be installed, e.g. `"version": "0.1.0"`
@@ -36,6 +38,7 @@ Initial release - installs the Roc nightly compiler, supports the version proper
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
 
 <!-- Versions -->
-[Unreleased]: https://github.com/NicoVIII/devcontainer-features/compare/roc-v0.1.1...HEAD
+[Unreleased]: https://github.com/NicoVIII/devcontainer-features/compare/roc-v0.2.0...HEAD
+[0.2.0]: https://github.com/NicoVIII/devcontainer-features/compare/roc-v0.1.1...roc-v0.2.0
 [0.1.1]: https://github.com/NicoVIII/devcontainer-features/compare/roc-v0.1.0...roc-v0.1.1
 [0.1.0]: https://github.com/NicoVIII/devcontainer-features/releases/tag/roc-v0.1.0
