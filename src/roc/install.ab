@@ -3,19 +3,32 @@ import { get_architecture } from "../../lib/system.ab"
 import { read_param } from "../../lib/params.ab"
 import { resolve_version } from "../../lib/download.ab"
 import { install_release } from "../../lib/install.ab"
-import { starts_with, slice } from "std/text"
+import { match_regex, starts_with, slice } from "std/text"
 
 const BINARY_NAME = "roc"
 const REPO_OWNER = "roc-lang"
-const REPO_NAME = "nightlies"
+const STABLE_REPO_NAME = "roc"
+const NIGHTLY_REPO_NAME = "nightlies"
 
-/// Accepts both the release tag ("nightly-2026-08-22-db56022") and the bare
-/// "<date>-<sha>" suffix the archive names use.
-fun normalize_nightly_version(version: Text): Text {
+/// True for "nightly", a nightly's release tag ("nightly-2026-08-22-db56022") and its bare
+/// "<date>-<commit>" suffix. Everything else names a release of the compiler's own repository.
+fun is_nightly(requested: Text): Bool {
+    return requested == "nightly" or starts_with(requested, "nightly-") or match_regex(requested, "^[0-9]+-[0-9]+-[0-9]+-", true)
+}
+
+/// The archive names use the bare "<date>-<commit>" suffix of the release tag.
+fun strip_nightly_prefix(version: Text): Text {
     if starts_with(version, "nightly-") {
         return slice(version, 8)
     }
     return version
+}
+
+fun resolve_nightly(requested: Text): Text? {
+    if requested == "nightly" {
+        return strip_nightly_prefix(resolve_version("latest", REPO_OWNER, NIGHTLY_REPO_NAME, [Text])?)
+    }
+    return strip_nightly_prefix(resolve_version(requested, REPO_OWNER, NIGHTLY_REPO_NAME, [Text])?)
 }
 
 /// Roc calls its linux arm64 build "arm64", not the "aarch64" the shared helper returns.
@@ -27,13 +40,22 @@ fun get_roc_architecture(): Text? {
     return arch
 }
 
+/// Both repositories' archives unpack into a directory named like the archive itself.
+fun install_roc(repo_name: Text, tag: Text, dir_name: Text): Null? {
+    const filename = "{dir_name}.tar.gz"
+    const url = "https://github.com/{REPO_OWNER}/{repo_name}/releases/download/{tag}/{filename}"
+    install_release(url, filename, "{dir_name}/{BINARY_NAME}", BINARY_NAME)?
+}
+
 main {
     prepare()?
-    const version = normalize_nightly_version(resolve_version(read_param("VERSION", "latest"), REPO_OWNER, REPO_NAME, [Text])?)
+    const requested = read_param("VERSION", "latest")
     const arch = get_roc_architecture()?
-    // The archive unpacks into a directory named exactly like the archive itself
-    const dir_name = "roc_nightly-linux_{arch}-{version}"
-    const filename = "{dir_name}.tar.gz"
-    const url = "https://github.com/{REPO_OWNER}/{REPO_NAME}/releases/download/nightly-{version}/{filename}"
-    install_release(url, filename, "{dir_name}/{BINARY_NAME}", BINARY_NAME)?
+    if is_nightly(requested) {
+        const version = resolve_nightly(requested)?
+        install_roc(NIGHTLY_REPO_NAME, "nightly-{version}", "roc_nightly-linux_{arch}-{version}")?
+    } else {
+        const version = resolve_version(requested, REPO_OWNER, STABLE_REPO_NAME, [Text])?
+        install_roc(STABLE_REPO_NAME, version, "roc-linux_{arch}-{version}")?
+    }
 }

@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning].
 
 ## [Unreleased]
 
+### Added
+
+- Stable Roc releases can be installed, e.g. `"version": "0.1.0"`
+- `"version": "nightly"` installs the newest nightly
+
+### Changed
+
+- **Breaking:** `latest`, which is also the default, now installs the newest stable release instead of the newest nightly
+
+### Migration
+
+- To stay on the newest nightly, set `"version": "nightly"`. Pinned nightlies need no change.
+
 ## [0.1.1] - 2026-12-12
 
 ### Fixed

@@ -14,6 +14,24 @@
     "debian-specific": {
         "image": "debian:latest",
         "features": {
+            "roc": { "version": "0.1.0-RC2" }
+        }
+    },
+    "debian-stable": {
+        "image": "debian:latest",
+        "features": {
+            "roc": { "version": "0.1.0" }
+        }
+    },
+    "debian-nightly": {
+        "image": "debian:latest",
+        "features": {
+            "roc": { "version": "nightly" }
+        }
+    },
+    "debian-nightly-specific": {
+        "image": "debian:latest",
+        "features": {
             "roc": { "version": "2026-08-06-61bbb59" }
         }
     },
@@ -30,6 +48,24 @@
         }
     },
     "ubuntu-specific": {
+        "image": "ubuntu:latest",
+        "features": {
+            "roc": { "version": "0.1.0-RC2" }
+        }
+    },
+    "ubuntu-stable": {
+        "image": "ubuntu:latest",
+        "features": {
+            "roc": { "version": "0.1.0" }
+        }
+    },
+    "ubuntu-nightly": {
+        "image": "ubuntu:latest",
+        "features": {
+            "roc": { "version": "nightly" }
+        }
+    },
+    "ubuntu-nightly-specific": {
         "image": "ubuntu:latest",
         "features": {
             "roc": { "version": "2026-08-06-61bbb59" }
