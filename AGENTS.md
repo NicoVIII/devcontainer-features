@@ -19,6 +19,36 @@ The compiled bash is checked in and published to `ghcr.io/nicoviii/devcontainer-
 - `README.md` — the feature table between the `feature-table` markers is **generated** by
   `scripts/generate-readme-table.sh` from every `devcontainer-feature.json`.
 
+## Standards
+
+`docs/standards/` is a submodule holding the standards this repository follows; where the folder is
+empty, run `git submodule update --init`. The pin moves only together with an audit against the
+version it moves to, so don't merge a Dependabot pull request for it.
+
+- **A task usually falls under several standards, and every one whose work it includes is read
+  before starting.**
+- **Where the repository falls short of a standard and has not declared that as deliberate, what a
+  change adds follows the standard as far as it can on its own.** Where that would take structure
+  the repository lacks, or moving existing code, the change follows the repository and the session
+  names the gap in its answer. The task is not widened to close it.
+
+Read before:
+
+- `docs/standards/code-style.md` — writing or reviewing any code
+- `docs/standards/architecture.md` — designing or changing module structure, types, boundaries or
+  error handling, `lib/` above all
+- `docs/standards/language-choice.md` — adding a script or tool, or a language
+- `docs/standards/testing.md` — writing or reviewing test scenarios, or verifying a change by hand
+- `docs/standards/commit-messages.md` — writing a commit message
+- `docs/standards/repo-setup.md` — changing CI, hooks, the devcontainer, dependency updates,
+  releases or repository settings
+- `docs/standards/documentation.md` — writing or reviewing a README, `NOTES.md`, `AGENTS.md`, a
+  changelog entry or a decision record
+- `docs/standards/github.md` — filing, refining, labelling or closing an issue, or scoping a
+  milestone
+- `docs/standards/library.md` — raising what a feature needs from its users' images, upgrading
+  Amber, or cutting a release
+
 ## Critical invariants
 
 - **Generated files must stay in sync.** After editing any `.ab` file, rebuild; after editing
