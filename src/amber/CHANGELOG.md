@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning].
 
 ## [Unreleased]
 
+### Changed
+
+- `latest` no longer installs `curl` and `jq` into the image
+
+### Fixed
+
+- `latest` no longer fails when the GitHub API rate limit is used up, e.g. on CI runners or behind a shared IP address
+
 ## [0.1.2] - 2026-12-12
 
 ### Changed

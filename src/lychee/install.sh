@@ -15,9 +15,9 @@ else
 fi
 # starts_with(text: Text, prefix: Text)
 starts_with__22_v0() {
-    local text_93="${1}"
-    local prefix_94="${2}"
-    [[ "${text_93}" == "${prefix_94}"* ]]
+    local text_94="${1}"
+    local prefix_95="${2}"
+    [[ "${text_94}" == "${prefix_95}"* ]]
     __status=$?
     ret_starts_with22_v0="$(( __status == 0 ))"
     return 0
@@ -25,9 +25,9 @@ starts_with__22_v0() {
 
 # ends_with(text: Text, suffix: Text)
 ends_with__23_v0() {
-    local text_213="${1}"
-    local suffix_214="${2}"
-    [[ "${text_213}" == *"${suffix_214}" ]]
+    local text_215="${1}"
+    local suffix_216="${2}"
+    [[ "${text_215}" == *"${suffix_216}" ]]
     __status=$?
     ret_ends_with23_v0="$(( __status == 0 ))"
     return 0
@@ -35,28 +35,28 @@ ends_with__23_v0() {
 
 # slice(text: Text, index: Int, length: Int)
 slice__24_v0() {
-    local text_95="${1}"
-    local index_96="${2}"
-    local length_97="${3}"
-    local result_98=""
-    if [ "$(( length_97 == 0 ))" != 0 ]; then
-        local __length_0="${text_95}"
-        length_97="$(( ${#__length_0} - index_96 ))"
+    local text_96="${1}"
+    local index_97="${2}"
+    local length_98="${3}"
+    local result_99=""
+    if [ "$(( length_98 == 0 ))" != 0 ]; then
+        local __length_0="${text_96}"
+        length_98="$(( ${#__length_0} - index_97 ))"
     fi
-    if [ "$(( length_97 <= 0 ))" != 0 ]; then
-        ret_slice24_v0="${result_98}"
+    if [ "$(( length_98 <= 0 ))" != 0 ]; then
+        ret_slice24_v0="${result_99}"
         return 0
     fi
-    result_98="${text_95: ${index_96}: ${length_97}}"
+    result_99="${text_96: ${index_97}: ${length_98}}"
     __status=$?
-    ret_slice24_v0="${result_98}"
+    ret_slice24_v0="${result_99}"
     return 0
 }
 
 # file_exists(path: Text)
 file_exists__39_v0() {
-    local path_220="${1}"
-    [ -f "${path_220}" ]
+    local path_222="${1}"
+    [ -f "${path_222}" ]
     __status=$?
     ret_file_exists39_v0="$(( __status == 0 ))"
     return 0
@@ -64,12 +64,12 @@ file_exists__39_v0() {
 
 # file_chmod(path: Text, mode: Text)
 file_chmod__47_v0() {
-    local path_218="${1}"
-    local mode_219="${2}"
-    file_exists__39_v0 "${path_218}"
+    local path_220="${1}"
+    local mode_221="${2}"
+    file_exists__39_v0 "${path_220}"
     local ret_file_exists39_v0__153_8="${ret_file_exists39_v0}"
     if [ "${ret_file_exists39_v0__153_8}" != 0 ]; then
-        chmod "${mode_219}" "${path_218}"
+        chmod "${mode_221}" "${path_220}"
         __status=$?
         if [ "${__status}" != 0 ]; then
             ret_file_chmod47_v0=''
@@ -78,7 +78,7 @@ file_chmod__47_v0() {
         ret_file_chmod47_v0=''
         return 0
     fi
-    echo "The file ${path_218} doesn't exist"'!'""
+    echo "The file ${path_220} doesn't exist"'!'""
     ret_file_chmod47_v0=''
     return 1
 }
@@ -242,15 +242,15 @@ get_architecture__164_v0() {
         ret_get_architecture164_v0=''
         return "${__status}"
     fi
-    local arch_107="${command_6}"
-    if [ "$([ "_${arch_107}" != "_amd64" ]; echo $?)" != 0 ]; then
+    local arch_109="${command_6}"
+    if [ "$([ "_${arch_109}" != "_amd64" ]; echo $?)" != 0 ]; then
         ret_get_architecture164_v0="x86_64"
         return 0
-    elif [ "$([ "_${arch_107}" != "_arm64" ]; echo $?)" != 0 ]; then
+    elif [ "$([ "_${arch_109}" != "_arm64" ]; echo $?)" != 0 ]; then
         ret_get_architecture164_v0="aarch64"
         return 0
     else
-        echo_error__138_v0 "Unsupported architecture: ${arch_107}" 1
+        echo_error__138_v0 "Unsupported architecture: ${arch_109}" 1
         ret_get_architecture164_v0=''
         return 1
     fi
@@ -275,9 +275,9 @@ read_param__169_v0() {
 
 # ensure_packages(packages: [Text])
 ensure_packages__176_v0() {
-    local packages_91=("${!1}")
+    local packages_92=("${!1}")
     # Check if packages are already installed
-    dpkg -s ${packages_91[@]} > /dev/null 2>&1
+    dpkg -s ${packages_92[@]} > /dev/null 2>&1
     __status=$?
     if [ "${__status}" != 0 ]; then
         # At least some packages are missing
@@ -298,7 +298,7 @@ ensure_packages__176_v0() {
                 return "${__status}"
             fi
         fi
-        apt-get -y install --no-install-recommends ${packages_91[@]}
+        apt-get -y install --no-install-recommends ${packages_92[@]}
         __status=$?
         if [ "${__status}" != 0 ]; then
             ret_ensure_packages176_v0=''
@@ -309,82 +309,79 @@ ensure_packages__176_v0() {
 
 # fetch_latest_version(repo_owner: Text, repo_name: Text)
 fetch_latest_version__178_v0() {
-    local repo_owner_99="${1}"
-    local repo_name_100="${2}"
-    local url_101="https://api.github.com/repos/${repo_owner_99}/${repo_name_100}/releases/latest"
-    # Rate-limited and error responses are valid JSON without a tag_name: without -f, -e and
-    # pipefail they would resolve to the version "null" and fail later in the download.
+    local repo_owner_100="${1}"
+    local repo_name_101="${2}"
+    local url_102="https://github.com/${repo_owner_100}/${repo_name_101}/releases/latest"
+    # wget's exit code says too little: a repository without releases redirects to an existing page
     local command_8
-    command_8="$(set -o pipefail; curl -fsSL ${url_101} | jq -er .tag_name)"
+    command_8="$(wget -S --spider "${url_102}" 2>&1)"
+    __status=$?
+    local response_103="${command_8}"
+    local command_9
+    command_9="$(printf "%s
+" "${response_103}" | grep -oiP '^ +location: \S+/releases/tag/\K\S+')"
     __status=$?
     if [ "${__status}" != 0 ]; then
-        echo_error__138_v0 "Could not resolve the latest release of ${repo_owner_99}/${repo_name_100} via the GitHub API (possibly rate limited). Specify a version instead." 1
+        printf '%s\n' "${response_103}"
+        echo_error__138_v0 "Could not resolve the latest release of ${repo_owner_100}/${repo_name_101} from ${url_102}. Specify a version instead." 1
         ret_fetch_latest_version178_v0=''
         return 1
     fi
-    ret_fetch_latest_version178_v0="${command_8}"
+    ret_fetch_latest_version178_v0="${command_9}"
     return 0
 }
 
 # normalize_version(version: Text)
 normalize_version__179_v0() {
-    local version_92="${1}"
-    starts_with__22_v0 "${version_92}" "v"
-    local ret_starts_with22_v0__16_8="${ret_starts_with22_v0}"
-    if [ "${ret_starts_with22_v0__16_8}" != 0 ]; then
-        slice__24_v0 "${version_92}" 1 0
+    local version_93="${1}"
+    starts_with__22_v0 "${version_93}" "v"
+    local ret_starts_with22_v0__19_8="${ret_starts_with22_v0}"
+    if [ "${ret_starts_with22_v0__19_8}" != 0 ]; then
+        slice__24_v0 "${version_93}" 1 0
         ret_normalize_version179_v0="${ret_slice24_v0}"
         return 0
     fi
-    ret_normalize_version179_v0="${version_92}"
+    ret_normalize_version179_v0="${version_93}"
     return 0
 }
 
 # resolve_version(requested: Text, repo_owner: Text, repo_name: Text, extra_packages: [Text])
 resolve_version__180_v0() {
-    local requested_86="${1}"
-    local repo_owner_87="${2}"
-    local repo_name_88="${3}"
-    local extra_packages_89=("${!4}")
-    local array_9=("ca-certificates" "wget")
-    local packages_90=("${array_9[@]}" "${extra_packages_89[@]}")
-    if [ "$([ "_${requested_86}" == "_latest" ]; echo $?)" != 0 ]; then
-        ensure_packages__176_v0 packages_90[@]
-        __status=$?
-        if [ "${__status}" != 0 ]; then
-            ret_resolve_version180_v0=''
-            return "${__status}"
-        fi
-        normalize_version__179_v0 "${requested_86}"
+    local requested_87="${1}"
+    local repo_owner_88="${2}"
+    local repo_name_89="${3}"
+    local extra_packages_90=("${!4}")
+    local array_10=("ca-certificates" "wget")
+    local packages_91=("${array_10[@]}" "${extra_packages_90[@]}")
+    ensure_packages__176_v0 packages_91[@]
+    __status=$?
+    if [ "${__status}" != 0 ]; then
+        ret_resolve_version180_v0=''
+        return "${__status}"
+    fi
+    if [ "$([ "_${requested_87}" == "_latest" ]; echo $?)" != 0 ]; then
+        normalize_version__179_v0 "${requested_87}"
         ret_resolve_version180_v0="${ret_normalize_version179_v0}"
         return 0
     fi
-    local array_11=("jq" "curl")
-    local array_add_12=("${packages_90[@]}" "${array_11[@]}")
-    ensure_packages__176_v0 array_add_12[@]
+    fetch_latest_version__178_v0 "${repo_owner_88}" "${repo_name_89}"
     __status=$?
     if [ "${__status}" != 0 ]; then
         ret_resolve_version180_v0=''
         return "${__status}"
     fi
-    fetch_latest_version__178_v0 "${repo_owner_87}" "${repo_name_88}"
-    __status=$?
-    if [ "${__status}" != 0 ]; then
-        ret_resolve_version180_v0=''
-        return "${__status}"
-    fi
-    local latest_102="${ret_fetch_latest_version178_v0}"
-    normalize_version__179_v0 "${latest_102}"
+    local latest_104="${ret_fetch_latest_version178_v0}"
+    normalize_version__179_v0 "${latest_104}"
     ret_resolve_version180_v0="${ret_normalize_version179_v0}"
     return 0
 }
 
 # download_file(url: Text, local_filename: Text)
 download_file__192_v0() {
-    local url_200="${1}"
-    local local_filename_201="${2}"
-    echo "Downloading from ${url_200}..."
-    wget -qO ${local_filename_201} ${url_200}
+    local url_202="${1}"
+    local local_filename_203="${2}"
+    echo "Downloading from ${url_202}..."
+    wget -qO ${local_filename_203} ${url_202}
     __status=$?
     if [ "${__status}" != 0 ]; then
         ret_download_file192_v0=''
@@ -394,59 +391,59 @@ download_file__192_v0() {
 
 # verify_sha256_from_manifest(checksum_url: Text, artifact_name: Text)
 verify_sha256_from_manifest__196_v0() {
-    local checksum_url_202="${1}"
-    local artifact_name_203="${2}"
+    local checksum_url_204="${1}"
+    local artifact_name_205="${2}"
     echo "Checking sha256sum..."
-    local manifest_filename_204=".checksum-manifest"
-    local entry_filename_205=".checksum-entry"
-    download_file__192_v0 "${checksum_url_202}" "${manifest_filename_204}"
+    local manifest_filename_206=".checksum-manifest"
+    local entry_filename_207=".checksum-entry"
+    download_file__192_v0 "${checksum_url_204}" "${manifest_filename_206}"
     __status=$?
     if [ "${__status}" != 0 ]; then
         ret_verify_sha256_from_manifest196_v0=''
         return "${__status}"
     fi
     # sha256sum marks binary-mode entries with a "*" before the name
+    local command_12
+    command_12="$(awk -v name="${artifact_name_205}" '$2 == name || $2 == "*" name' ${manifest_filename_206})"
+    __status=$?
+    if [ "${__status}" != 0 ]; then
+        ret_verify_sha256_from_manifest196_v0=''
+        return "${__status}"
+    fi
+    local checksum_entries_208="${command_12}"
     local command_13
-    command_13="$(awk -v name="${artifact_name_203}" '$2 == name || $2 == "*" name' ${manifest_filename_204})"
+    command_13="$(printf "%s" "${checksum_entries_208}" | grep -c . || true)"
     __status=$?
     if [ "${__status}" != 0 ]; then
         ret_verify_sha256_from_manifest196_v0=''
         return "${__status}"
     fi
-    local checksum_entries_206="${command_13}"
-    local command_14
-    command_14="$(printf "%s" "${checksum_entries_206}" | grep -c . || true)"
-    __status=$?
-    if [ "${__status}" != 0 ]; then
-        ret_verify_sha256_from_manifest196_v0=''
-        return "${__status}"
-    fi
-    local match_count_207="${command_14}"
-    if [ "$([ "_${match_count_207}" == "_1" ]; echo $?)" != 0 ]; then
-        echo_error__138_v0 "Checksum manifest must contain exactly one entry for ${artifact_name_203}" 1
+    local match_count_209="${command_13}"
+    if [ "$([ "_${match_count_209}" == "_1" ]; echo $?)" != 0 ]; then
+        echo_error__138_v0 "Checksum manifest must contain exactly one entry for ${artifact_name_205}" 1
         ret_verify_sha256_from_manifest196_v0=''
         return 1
     fi
     printf "%s
-" "${checksum_entries_206}" > ${entry_filename_205}
+" "${checksum_entries_208}" > ${entry_filename_207}
     __status=$?
     if [ "${__status}" != 0 ]; then
         ret_verify_sha256_from_manifest196_v0=''
         return "${__status}"
     fi
-    sha256sum -c ${entry_filename_205}
+    sha256sum -c ${entry_filename_207}
     __status=$?
     if [ "${__status}" != 0 ]; then
         ret_verify_sha256_from_manifest196_v0=''
         return "${__status}"
     fi
-    rm -f ${entry_filename_205}
+    rm -f ${entry_filename_207}
     __status=$?
     if [ "${__status}" != 0 ]; then
         ret_verify_sha256_from_manifest196_v0=''
         return "${__status}"
     fi
-    rm -f ${manifest_filename_204}
+    rm -f ${manifest_filename_206}
     __status=$?
     if [ "${__status}" != 0 ]; then
         ret_verify_sha256_from_manifest196_v0=''
@@ -457,31 +454,31 @@ verify_sha256_from_manifest__196_v0() {
 __INSTALL_DIR_3="/usr/local/bin"
 # enter_temp_dir(binary_name: Text)
 enter_temp_dir__198_v0() {
-    local binary_name_197="${1}"
-    local temp_dir_198="/tmp/${binary_name_197}-feature"
-    echo "Preparing installation in ${temp_dir_198}..."
-    mkdir -p ${temp_dir_198}
+    local binary_name_199="${1}"
+    local temp_dir_200="/tmp/${binary_name_199}-feature"
+    echo "Preparing installation in ${temp_dir_200}..."
+    mkdir -p ${temp_dir_200}
     __status=$?
     if [ "${__status}" != 0 ]; then
         ret_enter_temp_dir198_v0=''
         return "${__status}"
     fi
-    cd "${temp_dir_198}"
+    cd "${temp_dir_200}"
     __status=$?
     if [ "${__status}" != 0 ]; then
         ret_enter_temp_dir198_v0=''
         return "${__status}"
     fi
-    ret_enter_temp_dir198_v0="${temp_dir_198}"
+    ret_enter_temp_dir198_v0="${temp_dir_200}"
     return 0
 }
 
 # is_archive(filename: Text)
 is_archive__199_v0() {
-    local filename_212="${1}"
-    ends_with__23_v0 "${filename_212}" ".tar.gz"
+    local filename_214="${1}"
+    ends_with__23_v0 "${filename_214}" ".tar.gz"
     local ret_ends_with23_v0__17_12="${ret_ends_with23_v0}"
-    ends_with__23_v0 "${filename_212}" ".tar.xz"
+    ends_with__23_v0 "${filename_214}" ".tar.xz"
     local ret_ends_with23_v0__17_46="${ret_ends_with23_v0}"
     ret_is_archive199_v0="$(( ret_ends_with23_v0__17_12 || ret_ends_with23_v0__17_46 ))"
     return 0
@@ -489,9 +486,9 @@ is_archive__199_v0() {
 
 # extract_archive(filename: Text)
 extract_archive__200_v0() {
-    local filename_215="${1}"
-    echo "Extracting ${filename_215}..."
-    tar -xf ${filename_215}
+    local filename_217="${1}"
+    echo "Extracting ${filename_217}..."
+    tar -xf ${filename_217}
     __status=$?
     if [ "${__status}" != 0 ]; then
         ret_extract_archive200_v0=''
@@ -501,16 +498,16 @@ extract_archive__200_v0() {
 
 # install_binary(file_name: Text, binary_name: Text)
 install_binary__201_v0() {
-    local file_name_216="${1}"
-    local binary_name_217="${2}"
-    echo "Installing ${file_name_216} as ${binary_name_217} to ${__INSTALL_DIR_3}..."
-    file_chmod__47_v0 "${file_name_216}" "+x"
+    local file_name_218="${1}"
+    local binary_name_219="${2}"
+    echo "Installing ${file_name_218} as ${binary_name_219} to ${__INSTALL_DIR_3}..."
+    file_chmod__47_v0 "${file_name_218}" "+x"
     __status=$?
     if [ "${__status}" != 0 ]; then
         ret_install_binary201_v0=''
         return "${__status}"
     fi
-    mv "${file_name_216}" "${__INSTALL_DIR_3}/${binary_name_217}"
+    mv "${file_name_218}" "${__INSTALL_DIR_3}/${binary_name_219}"
     __status=$?
     if [ "${__status}" != 0 ]; then
         ret_install_binary201_v0=''
@@ -520,7 +517,7 @@ install_binary__201_v0() {
 
 # cleanup_temp_dir(temp_dir: Text)
 cleanup_temp_dir__202_v0() {
-    local temp_dir_221="${1}"
+    local temp_dir_223="${1}"
     cd "-"
     __status=$?
     if [ "${__status}" != 0 ]; then
@@ -533,7 +530,7 @@ cleanup_temp_dir__202_v0() {
         ret_cleanup_temp_dir202_v0=''
         return "${__status}"
     fi
-    rm -rf ${temp_dir_221}
+    rm -rf ${temp_dir_223}
     __status=$?
     if [ "${__status}" != 0 ]; then
         ret_cleanup_temp_dir202_v0=''
@@ -543,27 +540,27 @@ cleanup_temp_dir__202_v0() {
 
 # unpack_and_install(filename: Text, binary_path: Text, binary_name: Text, temp_dir: Text)
 unpack_and_install__203_v0() {
-    local filename_208="${1}"
-    local binary_path_209="${2}"
-    local binary_name_210="${3}"
-    local temp_dir_211="${4}"
-    is_archive__199_v0 "${filename_208}"
+    local filename_210="${1}"
+    local binary_path_211="${2}"
+    local binary_name_212="${3}"
+    local temp_dir_213="${4}"
+    is_archive__199_v0 "${filename_210}"
     local ret_is_archive199_v0__38_8="${ret_is_archive199_v0}"
     if [ "${ret_is_archive199_v0__38_8}" != 0 ]; then
-        extract_archive__200_v0 "${filename_208}"
+        extract_archive__200_v0 "${filename_210}"
         __status=$?
         if [ "${__status}" != 0 ]; then
             ret_unpack_and_install203_v0=''
             return "${__status}"
         fi
     fi
-    install_binary__201_v0 "${binary_path_209}" "${binary_name_210}"
+    install_binary__201_v0 "${binary_path_211}" "${binary_name_212}"
     __status=$?
     if [ "${__status}" != 0 ]; then
         ret_unpack_and_install203_v0=''
         return "${__status}"
     fi
-    cleanup_temp_dir__202_v0 "${temp_dir_211}"
+    cleanup_temp_dir__202_v0 "${temp_dir_213}"
     __status=$?
     if [ "${__status}" != 0 ]; then
         ret_unpack_and_install203_v0=''
@@ -574,31 +571,31 @@ unpack_and_install__203_v0() {
 
 # install_verified_release(url: Text, filename: Text, checksum_url: Text, binary_path: Text, binary_name: Text)
 install_verified_release__205_v0() {
-    local url_192="${1}"
-    local filename_193="${2}"
-    local checksum_url_194="${3}"
-    local binary_path_195="${4}"
-    local binary_name_196="${5}"
-    enter_temp_dir__198_v0 "${binary_name_196}"
+    local url_194="${1}"
+    local filename_195="${2}"
+    local checksum_url_196="${3}"
+    local binary_path_197="${4}"
+    local binary_name_198="${5}"
+    enter_temp_dir__198_v0 "${binary_name_198}"
     __status=$?
     if [ "${__status}" != 0 ]; then
         ret_install_verified_release205_v0=''
         return "${__status}"
     fi
-    local temp_dir_199="${ret_enter_temp_dir198_v0}"
-    download_file__192_v0 "${url_192}" "${filename_193}"
+    local temp_dir_201="${ret_enter_temp_dir198_v0}"
+    download_file__192_v0 "${url_194}" "${filename_195}"
     __status=$?
     if [ "${__status}" != 0 ]; then
         ret_install_verified_release205_v0=''
         return "${__status}"
     fi
-    verify_sha256_from_manifest__196_v0 "${checksum_url_194}" "${filename_193}"
+    verify_sha256_from_manifest__196_v0 "${checksum_url_196}" "${filename_195}"
     __status=$?
     if [ "${__status}" != 0 ]; then
         ret_install_verified_release205_v0=''
         return "${__status}"
     fi
-    unpack_and_install__203_v0 "${filename_193}" "${binary_path_195}" "${binary_name_196}" "${temp_dir_199}"
+    unpack_and_install__203_v0 "${filename_195}" "${binary_path_197}" "${binary_name_198}" "${temp_dir_201}"
     __status=$?
     if [ "${__status}" != 0 ]; then
         ret_install_verified_release205_v0=''
@@ -611,15 +608,15 @@ __REPO_OWNER_5="lycheeverse"
 __REPO_NAME_6="lychee"
 # strip_tag_prefix(version: Text)
 strip_tag_prefix__209_v0() {
-    local version_104="${1}"
-    starts_with__22_v0 "${version_104}" "lychee-v"
+    local version_106="${1}"
+    starts_with__22_v0 "${version_106}" "lychee-v"
     local ret_starts_with22_v0__14_8="${ret_starts_with22_v0}"
     if [ "${ret_starts_with22_v0__14_8}" != 0 ]; then
-        slice__24_v0 "${version_104}" 8 0
+        slice__24_v0 "${version_106}" 8 0
         ret_strip_tag_prefix209_v0="${ret_slice24_v0}"
         return 0
     fi
-    ret_strip_tag_prefix209_v0="${version_104}"
+    ret_strip_tag_prefix209_v0="${version_106}"
     return 0
 }
 
@@ -630,25 +627,25 @@ if [ "${__status}" != 0 ]; then
 fi
 read_param__169_v0 "VERSION" "latest"
 ret_read_param169_v0__22_54="${ret_read_param169_v0}"
-array_16=()
-resolve_version__180_v0 "${ret_read_param169_v0__22_54}" "${__REPO_OWNER_5}" "${__REPO_NAME_6}" array_16[@]
+array_15=()
+resolve_version__180_v0 "${ret_read_param169_v0__22_54}" "${__REPO_OWNER_5}" "${__REPO_NAME_6}" array_15[@]
 __status=$?
 if [ "${__status}" != 0 ]; then
     exit "${__status}"
 fi
 ret_resolve_version180_v0__22_38="${ret_resolve_version180_v0}"
 strip_tag_prefix__209_v0 "${ret_resolve_version180_v0__22_38}"
-version_105="${ret_strip_tag_prefix209_v0}"
+version_107="${ret_strip_tag_prefix209_v0}"
 get_architecture__164_v0 
 __status=$?
 if [ "${__status}" != 0 ]; then
     exit "${__status}"
 fi
-arch_108="${ret_get_architecture164_v0}"
-directory_109="${__BINARY_NAME_4}-${arch_108}-unknown-linux-musl"
-filename_110="${directory_109}.tar.gz"
-url_111="https://github.com/${__REPO_OWNER_5}/${__REPO_NAME_6}/releases/download/lychee-v${version_105}/${filename_110}"
-install_verified_release__205_v0 "${url_111}" "${filename_110}" "${url_111}.sha256" "${directory_109}/${__BINARY_NAME_4}" "${__BINARY_NAME_4}"
+arch_110="${ret_get_architecture164_v0}"
+directory_111="${__BINARY_NAME_4}-${arch_110}-unknown-linux-musl"
+filename_112="${directory_111}.tar.gz"
+url_113="https://github.com/${__REPO_OWNER_5}/${__REPO_NAME_6}/releases/download/lychee-v${version_107}/${filename_112}"
+install_verified_release__205_v0 "${url_113}" "${filename_112}" "${url_113}.sha256" "${directory_111}/${__BINARY_NAME_4}" "${__BINARY_NAME_4}"
 __status=$?
 if [ "${__status}" != 0 ]; then
     exit "${__status}"

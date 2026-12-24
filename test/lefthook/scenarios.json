@@ -17,6 +17,15 @@
             "lefthook": { "version": "2.1.5" }
         }
     },
+    "debian-latest-no-api": {
+        "build": {
+            "dockerfile": "Dockerfile",
+            "options": ["--add-host=api.github.com:127.0.0.1"]
+        },
+        "features": {
+            "lefthook": { "version": "latest" }
+        }
+    },
     "ubuntu-default": {
         "image": "ubuntu:latest",
         "features": {

@@ -2,12 +2,15 @@ import { echo_error } from "std/env"
 import { starts_with, slice } from "std/text"
 import { ensure_packages } from "./system.ab"
 
+/// Reads the tag from the redirect of the release page, because the GitHub API is rate-limited per
+/// IP address and fails on shared ones, such as those of CI runners.
 fun fetch_latest_version(repo_owner: Text, repo_name: Text): Text? {
-    const url = "https://api.github.com/repos/{repo_owner}/{repo_name}/releases/latest"
-    // Rate-limited and error responses are valid JSON without a tag_name: without -f, -e and
-    // pipefail they would resolve to the version "null" and fail later in the download.
-    return $ set -o pipefail; curl -fsSL {url} | jq -er .tag_name $ failed {
-        echo_error("Could not resolve the latest release of {repo_owner}/{repo_name} via the GitHub API (possibly rate limited). Specify a version instead.")
+    const url = "https://github.com/{repo_owner}/{repo_name}/releases/latest"
+    // wget's exit code says too little: a repository without releases redirects to an existing page
+    const response = trust $ wget -S --spider "{url}" 2>&1 $
+    return $ printf "%s\n" "{response}" | grep -oiP '^ +location: \S+/releases/tag/\K\S+' $ failed {
+        echo("{response}")
+        echo_error("Could not resolve the latest release of {repo_owner}/{repo_name} from {url}. Specify a version instead.")
         fail 1
     }
 }
@@ -24,11 +27,10 @@ fun normalize_version(version: Text): Text {
 /// of `repo_owner`/`repo_name`.
 pub fun resolve_version(requested: Text, repo_owner: Text, repo_name: Text, extra_packages: [Text]): Text? {
     const packages = ["ca-certificates", "wget"] + extra_packages
+    ensure_packages(packages)?
     if requested != "latest" {
-        ensure_packages(packages)?
         return normalize_version(requested)
     }
-    ensure_packages(packages + ["jq", "curl"])?
     const latest = fetch_latest_version(repo_owner, repo_name)?
     return normalize_version(latest)
 }

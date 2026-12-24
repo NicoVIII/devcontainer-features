@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning].
 
 ## [Unreleased]
 
+### Changed
+
+- `latest` no longer installs `curl` and `jq` into the image
+
+### Fixed
+
+- `latest` no longer fails when the GitHub API rate limit is used up, e.g. on CI runners or behind a shared IP address
+
 ## [0.1.0] - 2026-12-24
 
 Initial release - installs lychee 0.24.1 or newer, verified against the release's checksum, and supports the version property including "latest"
