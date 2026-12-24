@@ -78,6 +78,7 @@ jobs:
       gleam_changed: ${{ steps.filter.outputs.gleam }}
       just_changed: ${{ steps.filter.outputs.just }}
       lefthook_changed: ${{ steps.filter.outputs.lefthook }}
+      lychee_changed: ${{ steps.filter.outputs.lychee }}
       oxlint_changed: ${{ steps.filter.outputs.oxlint }}
       roc_changed: ${{ steps.filter.outputs.roc }}
       scrut_changed: ${{ steps.filter.outputs.scrut }}
@@ -112,6 +113,11 @@ jobs:
               - 'lib/**'
               - 'src/lefthook/**'
               - 'test/lefthook/**'
+            lychee:
+              - '.github/workflows/**'
+              - 'lib/**'
+              - 'src/lychee/**'
+              - 'test/lychee/**'
             oxlint:
               - '.github/workflows/**'
               - 'lib/**'
@@ -179,6 +185,16 @@ jobs:
     uses: ./.github/workflows/reusable-feature.yml
     with:
       feature_name: "lefthook"
+
+  lychee:
+    needs: detect-changes
+    if: ${{ needs.detect-changes.outputs.lychee_changed == 'true' || startsWith(github.ref, 'refs/tags/lychee-v') }}
+    permissions:
+      contents: write
+      packages: write
+    uses: ./.github/workflows/reusable-feature.yml
+    with:
+      feature_name: "lychee"
 
   oxlint:
     needs: detect-changes

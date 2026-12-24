@@ -1,0 +1,46 @@
+{
+    "debian-default": {
+        "image": "debian:latest",
+        "features": {
+            "lychee": {}
+        }
+    },
+    "debian-latest": {
+        "image": "debian:latest",
+        "features": {
+            "lychee": {
+                "version": "latest"
+            }
+        }
+    },
+    "debian-specific": {
+        "image": "debian:latest",
+        "features": {
+            "lychee": {
+                "version": "0.24.1"
+            }
+        }
+    },
+    "ubuntu-default": {
+        "image": "ubuntu:latest",
+        "features": {
+            "lychee": {}
+        }
+    },
+    "ubuntu-latest": {
+        "image": "ubuntu:latest",
+        "features": {
+            "lychee": {
+                "version": "latest"
+            }
+        }
+    },
+    "ubuntu-specific": {
+        "image": "ubuntu:latest",
+        "features": {
+            "lychee": {
+                "version": "0.24.1"
+            }
+        }
+    }
+}

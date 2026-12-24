@@ -1,0 +1,28 @@
+import { prepare } from "../../lib/core.ab"
+import { get_architecture } from "../../lib/system.ab"
+import { read_param } from "../../lib/params.ab"
+import { resolve_version } from "../../lib/download.ab"
+import { install_verified_release } from "../../lib/install.ab"
+import { starts_with, slice } from "std/text"
+
+const BINARY_NAME = "lychee"
+const REPO_OWNER = "lycheeverse"
+const REPO_NAME = "lychee"
+
+/// Upstream tags the binary "lychee-v<version>", beside "lychee-lib-v<version>" for its library.
+fun strip_tag_prefix(version: Text): Text {
+    if starts_with(version, "lychee-v") {
+        return slice(version, 8)
+    }
+    return version
+}
+
+main {
+    prepare()?
+    const version = strip_tag_prefix(resolve_version(read_param("VERSION", "latest"), REPO_OWNER, REPO_NAME, [Text])?)
+    const arch = get_architecture()?
+    const directory = "{BINARY_NAME}-{arch}-unknown-linux-musl"
+    const filename = "{directory}.tar.gz"
+    const url = "https://github.com/{REPO_OWNER}/{REPO_NAME}/releases/download/lychee-v{version}/{filename}"
+    install_verified_release(url, filename, "{url}.sha256", "{directory}/{BINARY_NAME}", BINARY_NAME)?
+}
