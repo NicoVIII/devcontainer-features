@@ -12,6 +12,8 @@ on:
       - "test/**"
       - "scripts/**"
       - "README.md"
+      - "justfile"
+      - ".devcontainer/devcontainer.json"
   pull_request:
     paths:
       - ".github/workflows/**"
@@ -20,6 +22,8 @@ on:
       - "test/**"
       - "scripts/**"
       - "README.md"
+      - "justfile"
+      - ".devcontainer/devcontainer.json"
 permissions:
   contents: read
 jobs:
@@ -36,38 +40,17 @@ jobs:
       - run: npm install -g @devcontainers/cli
         name: Install devcontainer CLI
 
-      # Note: "find -exec ... \;" would ignore failures, so loop explicitly
-      - name: Check Amber library
-        run: |
-          for file in $(find ./lib -name "*.ab"); do
-            echo "$file"
-            amber check "$file"
-          done
+      - uses: NicoVIII/actions/read-versions@60d1fff309693375c100468357d44a353c7da0d3 # read-versions/v0.1.0
+        id: versions
+        with:
+          read: |
+            just: just
 
-      - name: Build Amber feature install scripts
-        run: |
-          for file in $(find ./src -name "install.ab"); do
-            echo "$file"
-            amber build "$file"
-          done
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4
+        with:
+          just-version: ${{ steps.versions.outputs.just }}
 
-      - name: Generate documentation
-        run: |
-          (cd ./src && devcontainer features generate-docs -n "NicoVIII/devcontainer-features")
-
-      - name: Generate feature table in README
-        run: ./scripts/generate-readme-table.sh
-
-      - name: Check for repository changes
-        run: |
-          if [ -z "$(git status --porcelain=v1)" ]; then
-            echo "Generated documentation and Amber artifacts are up to date."
-          else
-            echo "Changes detected after Amber checks/builds or documentation generation:"
-            git status --porcelain=v1
-            echo "Please run Amber validation/build and documentation generation locally, then commit the changes."
-            exit 1
-          fi
+      - run: just check
 
   detect-changes:
     needs: check
