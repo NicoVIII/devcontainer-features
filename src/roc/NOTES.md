@@ -13,5 +13,8 @@ The alpha releases in `roc-lang/roc` come from the previous compiler and are not
 changing; pin a version for reproducible builds. The compiler is a single static binary
 needing no extra packages, but adds 200-300 MB to the image.
 
+The install adds the apt packages `ca-certificates` and `wget`, with their dependencies, where
+the image lacks them, and leaves them there.
+
 [releases]: https://github.com/roc-lang/roc/releases
 [nightlies]: https://github.com/roc-lang/nightlies/releases

@@ -23,6 +23,8 @@ Oxlint is a high-performance linter for JavaScript and TypeScript built on the O
 
 - `oxc.oxc-vscode`
 
+The install adds the apt packages `ca-certificates` and `wget`, with their dependencies, where
+the image lacks them, and leaves them there.
 
 
 ---
