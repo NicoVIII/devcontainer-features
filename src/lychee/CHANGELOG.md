@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning].
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-24
+
 Initial release - installs lychee 0.24.1 or newer, verified against the release's checksum, and supports the version property including "latest"
 
 <!-- Links -->
@@ -14,4 +16,5 @@ Initial release - installs lychee 0.24.1 or newer, verified against the release'
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
 
 <!-- Versions -->
-[Unreleased]: https://github.com/NicoVIII/devcontainer-features/commits/main/src/lychee
+[Unreleased]: https://github.com/NicoVIII/devcontainer-features/compare/lychee-v0.1.0...HEAD
+[0.1.0]: https://github.com/NicoVIII/devcontainer-features/releases/tag/lychee-v0.1.0
