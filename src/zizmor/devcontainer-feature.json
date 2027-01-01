@@ -1,0 +1,18 @@
+{
+    "name": "zizmor (via GitHub Releases)",
+    "id": "zizmor",
+    "version": "0.1.0",
+    "description": "zizmor is a static analysis tool that finds security issues in GitHub Actions workflows.",
+    "documentationURL": "https://github.com/NicoVIII/devcontainer-features/tree/main/src/zizmor",
+    "options": {
+        "version": {
+            "type": "string",
+            "description": "The version of zizmor to install. Use 'latest' to install the latest version.",
+            "proposals": [
+                "latest",
+                "1.34.0"
+            ],
+            "default": "latest"
+        }
+    }
+}

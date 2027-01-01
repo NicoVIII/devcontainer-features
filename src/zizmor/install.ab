@@ -1,0 +1,20 @@
+import { prepare } from "../../lib/core.ab"
+import { get_architecture } from "../../lib/system.ab"
+import { read_param } from "../../lib/params.ab"
+import { resolve_version } from "../../lib/download.ab"
+import { install_release } from "../../lib/install.ab"
+
+const BINARY_NAME = "zizmor"
+const REPO_OWNER = "zizmorcore"
+const REPO_NAME = "zizmor"
+
+main {
+    prepare()?
+    const version = resolve_version(read_param("VERSION", "latest"), REPO_OWNER, REPO_NAME, [Text])?
+    const arch = get_architecture()?
+    const filename = "{BINARY_NAME}-{arch}-unknown-linux-gnu.tar.gz"
+    const url = "https://github.com/{REPO_OWNER}/{REPO_NAME}/releases/download/v{version}/{filename}"
+    install_release(url, filename, BINARY_NAME, BINARY_NAME)?
+    // Upstream links against glibc: fail here where the image's is too old, not on first use.
+    $ /usr/local/bin/{BINARY_NAME} --version $?
+}

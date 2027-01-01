@@ -15,4 +15,5 @@ Each feature's README explains how to use it; the version links to that version'
 | [oxlint](src/oxlint) | Oxlint is a high-performance linter for JavaScript and TypeScript built on the Oxc compiler stack. | [0.1.1](https://github.com/NicoVIII/devcontainer-features/releases/tag/oxlint-v0.1.1) |
 | [roc](src/roc) | Roc is a fast, friendly, functional language. | [0.2.0](https://github.com/NicoVIII/devcontainer-features/releases/tag/roc-v0.2.0) |
 | [scrut](src/scrut) | Scrut is a testing toolkit for CLI applications, with tests written in Markdown or Cram. | [0.1.0](https://github.com/NicoVIII/devcontainer-features/releases/tag/scrut-v0.1.0) |
+| [zizmor](src/zizmor) | zizmor is a static analysis tool that finds security issues in GitHub Actions workflows. | [0.1.0](https://github.com/NicoVIII/devcontainer-features/releases/tag/zizmor-v0.1.0) |
 <!-- feature-table:end -->

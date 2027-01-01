@@ -59,6 +59,7 @@
                 "oxlint",
                 "roc",
                 "scrut",
+                "zizmor",
             ],
             "type": "pickString"
         }

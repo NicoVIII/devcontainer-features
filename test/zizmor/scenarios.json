@@ -1,0 +1,46 @@
+{
+    "debian-default": {
+        "image": "debian:latest",
+        "features": {
+            "zizmor": {}
+        }
+    },
+    "debian-latest": {
+        "image": "debian:latest",
+        "features": {
+            "zizmor": {
+                "version": "latest"
+            }
+        }
+    },
+    "debian-specific": {
+        "image": "debian:latest",
+        "features": {
+            "zizmor": {
+                "version": "1.33.1"
+            }
+        }
+    },
+    "ubuntu-default": {
+        "image": "ubuntu:latest",
+        "features": {
+            "zizmor": {}
+        }
+    },
+    "ubuntu-latest": {
+        "image": "ubuntu:latest",
+        "features": {
+            "zizmor": {
+                "version": "latest"
+            }
+        }
+    },
+    "ubuntu-specific": {
+        "image": "ubuntu:latest",
+        "features": {
+            "zizmor": {
+                "version": "1.33.1"
+            }
+        }
+    }
+}
